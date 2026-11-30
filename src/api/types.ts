@@ -18,6 +18,10 @@ export type Decision = {
   /** Présent uniquement dans les résultats de /search. */
   highlights?: Record<string, string[]>;
   demo?: boolean;
+  /** Point jugé en une ligne (rédactionnel, hors Judilibre). */
+  headline?: string;
+  /** Résumé rédigé à partir du texte de l'arrêt (hors Judilibre). */
+  digest?: { faits: string; question: string; solution: string; portee: string };
   /** Lien vers la décision (Légifrance) pour les données hors ligne. */
   url?: string;
 };

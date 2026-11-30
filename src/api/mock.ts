@@ -2,8 +2,9 @@ import type { Decision } from './types';
 
 /**
  * Jeu de données hors ligne (mode démo, sans clé PISTE) : les 5 derniers arrêts de la
- * chambre sociale diffusés sur Légifrance, relevés le 30/11/2026. Sommaires reproduits
- * tels que publiés ; texte intégral consultable via le lien Légifrance.
+ * chambre sociale diffusés sur Légifrance, relevés le 30/11/2026. Les sommaires (`summary`)
+ * sont reproduits tels que publiés. Les champs `headline` et `digest` sont un résumé rédigé
+ * à partir du texte intégral de chaque arrêt, à vérifier avant tout usage client.
  */
 export const SNAPSHOT_DATE = '2026-11-30';
 
@@ -16,6 +17,13 @@ export const DEMO_DECISIONS: Decision[] = [
     jurisdiction: 'cc',
     chamber: 'soc',
     number: '25-11.390',
+    headline: "Préjudice d'anxiété : la prescription passe de deux à dix ans",
+    digest: {
+          "faits": "Un salarié a travaillé de 1968 à 2014 sur le site sidérurgique de Gandrange, exposé à l'amiante. Il saisit le conseil de prud'hommes le 22 juin 2021 au titre du préjudice d'anxiété. La cour d'appel de Metz déclare l'action prescrite en appliquant la prescription de deux ans de l'article L. 1471-1 du code du travail.",
+          "question": "Quel délai de prescription s'applique à l'action en réparation du préjudice d'anxiété lié à l'exposition à une substance toxique ?",
+          "solution": "Annulation. Alignée sur la chambre mixte (29 mai 2026, n° 24-17.384), la chambre sociale juge que ce préjudice est consécutif à un dommage corporel : l'action se prescrit par dix ans à compter de la consolidation (art. 2226 C. civ.). La consolidation est acquise quand la victime connaît l'exposition, le responsable et les risques, et le délai ne peut courir avant la fin de l'exposition. L'action engagée en 2021, moins de dix ans après la fin de l'exposition en 2014, n'était pas prescrite.",
+          "portee": "Fin de la prescription biennale retenue jusqu'ici (Soc., 12 nov. 2020, n° 19-18.490, cité par l'arrêt). Pour l'employeur, le risque contentieux court désormais jusqu'à dix ans après la fin de l'exposition, et la solution vise toute substance toxique ou nocive, pas seulement l'amiante. Il faut conserver la traçabilité des expositions et la preuve de leur fin, par exemple un désamiantage : faute de justification, la cour d'appel avait retenu une exposition jusqu'au départ du salarié."
+    },
     formation: 'FS-B+R',
     publication: ['b', 'r'],
     decision_date: '2026-11-18',
@@ -36,6 +44,13 @@ export const DEMO_DECISIONS: Decision[] = [
     jurisdiction: 'cc',
     chamber: 'soc',
     number: '25-17.586',
+    headline: "CDI intérimaire : inapplicable à un contrat conclu avant le 6 mars 2014",
+    digest: {
+          "faits": "Une infirmière de bloc opératoire est engagée le 2 janvier 2014 par une entreprise de travail temporaire, par un contrat présenté comme un CDI intérimaire. Licenciée en 2020, elle réclame des heures complémentaires et un rappel de salaire à temps complet. La cour d'appel d'Aix-en-Provence juge le contrat conforme aux articles L. 1251-58-1 et suivants du code du travail.",
+          "question": "Le régime du CDI intérimaire peut-il régir un contrat conclu avant l'extension de l'accord du 10 juillet 2013 et avant la loi du 5 septembre 2018 ?",
+          "solution": "Cassation partielle. La loi ne dispose que pour l'avenir (art. 2 C. civ.). La loi de 2018 ne présume conformes que les CDI intérimaires conclus entre le 6 mars 2014 et le 19 août 2015 : le régime n'est donc pas applicable à un contrat conclu avant le 6 mars 2014. La cassation s'étend aux chefs requalifiant les contrats de mission de 2020 et rejetant l'indemnité de requalification.",
+          "portee": "Pour les entreprises de travail temporaire : les CDI dits intérimaires signés avant le 6 mars 2014 ne bénéficient pas du régime dérogatoire. Ils exposent à des demandes fondées sur le droit commun du contrat de travail (ici, durée du travail et temps partiel). Il faut auditer les contrats anciens encore en cours ou récemment rompus."
+    },
     formation: 'FS-B',
     publication: ['b'],
     decision_date: '2026-11-18',
@@ -56,6 +71,13 @@ export const DEMO_DECISIONS: Decision[] = [
     jurisdiction: 'cc',
     chamber: 'soc',
     number: '24-18.263',
+    headline: "Forfait en jours : la délégation de pouvoirs au salarié n'exonère pas l'employeur",
+    digest: {
+          "faits": "Un directeur de site et directeur administratif et financier, engagé en 2014 en forfait en jours sur la base d'accords de 2000 et 2006, est licencié en 2018. Il demande la nullité du forfait et des heures supplémentaires. La cour d'appel de Colmar valide le forfait : titulaire d'une délégation de pouvoirs et chargé du respect des obligations sociales, il ne pouvait invoquer des manquements relevant de ses propres attributions.",
+          "question": "L'employeur peut-il opposer au salarié sa délégation de pouvoirs pour échapper aux garanties du forfait en jours ?",
+          "solution": "Cassation partielle. Avant le 10 août 2016, les accords, insuffisants, rendaient le forfait nul (moyen relevé d'office). Après cette date, l'accord ne répondant pas à l'article L. 3121-64, II, 1° et 2°, l'employeur devait avoir effectivement mis en oeuvre les garanties de l'article L. 3121-65 et contrôlé la charge de travail (art. L. 3121-60, d'ordre public). La délégation de pouvoirs est un motif impropre à écarter la nullité.",
+          "portee": "Une délégation de pouvoirs à un DAF, DRH ou directeur de site ne protège pas l'employeur pour le forfait du délégataire lui-même. Le suivi de la charge de travail, le document de contrôle et l'entretien annuel de ces cadres doivent être organisés et tracés par leur hiérarchie. À lire avec l'arrêt n° 25-15.641 du même jour."
+    },
     formation: 'FS-B',
     publication: ['b'],
     decision_date: '2026-11-18',
@@ -76,6 +98,13 @@ export const DEMO_DECISIONS: Decision[] = [
     jurisdiction: 'cc',
     chamber: 'soc',
     number: '25-14.595',
+    headline: "Travail dissimulé : une régularisation tardive des heures ne l'efface pas",
+    digest: {
+          "faits": "Une assistante principale accomplit 546,25 heures supplémentaires en 2018 et jusqu'en octobre 2019, non mentionnées sur ses bulletins de paie. L'employeur les porte ensuite sur les bulletins des mois où elle est en arrêt maladie, ce qui lui évite de payer les majorations. La cour d'appel de Besançon le condamne à l'indemnité forfaitaire pour travail dissimulé.",
+          "question": "La mention ultérieure des heures sur des bulletins de paie fait-elle disparaître l'élément matériel du travail dissimulé (art. L. 8221-5, 2°) ?",
+          "solution": "Rejet. La mention d'un nombre d'heures inférieur à celui réellement accompli s'apprécie à la date à laquelle le bulletin aurait dû être délivré, peu important toute régularisation ultérieure. L'intention est caractérisée par l'imputation des heures sur les mois d'arrêt maladie pour éviter les majorations.",
+          "portee": "Régulariser après coup ne purge pas le risque. Les heures supplémentaires doivent figurer, avec leurs majorations, sur le bulletin du mois où elles sont accomplies. Il ne faut jamais les reporter ni les lisser sur des périodes d'absence : la manoeuvre sert elle-même de preuve de l'intention."
+    },
     formation: 'FS-B',
     publication: ['b'],
     decision_date: '2026-11-18',
@@ -91,6 +120,13 @@ export const DEMO_DECISIONS: Decision[] = [
     jurisdiction: 'cc',
     chamber: 'soc',
     number: '25-15.641',
+    headline: "Forfait en jours : vérifier d'abord l'accord collectif, même si le suivi est réel",
+    digest: {
+          "faits": "Une déléguée à la protection des données, engagée en 2019 en forfait en jours sur la base d'un accord d'entreprise de 2011, prend acte de la rupture et réclame des heures supplémentaires. La cour d'appel de Versailles la déboute, relevant que le suivi de son temps et de sa charge de travail avait été effectué, et même au-delà de l'accord.",
+          "question": "Un suivi effectif de la charge de travail suffit-il à valider le forfait lorsque l'accord collectif est insuffisant ?",
+          "solution": "Cassation partielle (moyen relevé d'office). Le juge doit d'abord vérifier la conformité de l'accord aux 1° à 3° du II de l'article L. 3121-64. Un dispositif de l'employeur ne peut que pallier les insuffisances de l'accord, dans le cadre de l'article L. 3121-65. L'accord de 2011, qui ne permettait pas de remédier en temps utile à une charge excessive, rendait le forfait nul, sous réserve de l'article 12 de la loi du 8 août 2016.",
+          "portee": "Un bon suivi en pratique ne sauve pas à lui seul un forfait adossé à un accord lacunaire. Il faut auditer les accords de forfait en jours antérieurs à 2016 et, à défaut de conformité, appliquer formellement et documenter les trois garanties de l'article L. 3121-65 (document de contrôle, contrôle de la charge et des repos, entretien annuel) ou renégocier l'accord."
+    },
     formation: 'FS-B',
     publication: ['b'],
     decision_date: '2026-11-18',

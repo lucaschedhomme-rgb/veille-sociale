@@ -75,8 +75,27 @@ export default function DecisionScreen() {
               <Text style={[styles.body, { color: t.text }]}>{d.themes.join(' - ')}</Text>
             </Section>
           )}
+          {!!d.digest && (
+            <Section title="Résumé" t={t}>
+              {!!d.headline && <Text style={[styles.headline, { color: t.text }]}>{d.headline}</Text>}
+              {([
+                ['Faits', d.digest.faits],
+                ['Question', d.digest.question],
+                ['Solution', d.digest.solution],
+                ['Portée pour l’employeur', d.digest.portee],
+              ] as const).map(([label, body]) => (
+                <View key={label} style={{ gap: 2 }}>
+                  <Text style={[styles.label, { color: t.accent }]}>{label}</Text>
+                  <Text style={[styles.body, { color: t.text }]} selectable>{body}</Text>
+                </View>
+              ))}
+              <Text style={[styles.meta, { color: t.muted }]}>
+                Résumé rédigé à partir du texte de l’arrêt sur Légifrance. À vérifier avant tout usage client.
+              </Text>
+            </Section>
+          )}
           {!!d.summary && (
-            <Section title="Sommaire" t={t}>
+            <Section title="Sommaire officiel (Légifrance)" t={t}>
               <Text style={[styles.body, { color: t.text }]} selectable>{d.summary}</Text>
             </Section>
           )}
@@ -128,6 +147,8 @@ const styles = StyleSheet.create({
   section: { padding: 14, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, gap: 8 },
   sectionTitle: { fontSize: 12, fontWeight: '600', letterSpacing: 0.5 },
   body: { fontSize: 15, lineHeight: 22 },
+  headline: { fontSize: 17, lineHeight: 23, fontWeight: '700' },
+  label: { fontSize: 13, fontWeight: '700' },
   text: { fontSize: 14, lineHeight: 21 },
   actions: { gap: 10, marginTop: 4 },
   button: { borderWidth: 1, borderRadius: 12, padding: 12, alignItems: 'center' },

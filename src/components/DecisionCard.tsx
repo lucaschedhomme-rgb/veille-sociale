@@ -7,7 +7,7 @@ import { Pill } from './Pill';
 
 export function DecisionCard({ decision }: { decision: Decision }) {
   const t = useTheme();
-  const summary = decision.summary || decision.themes?.join(' - ') || '';
+  const summary = decision.digest?.solution || decision.summary || decision.themes?.join(' - ') || '';
   return (
     <Link href={{ pathname: '/decision/[id]', params: { id: decision.id } }} asChild>
       <Pressable
@@ -34,8 +34,11 @@ export function DecisionCard({ decision }: { decision: Decision }) {
             />
           ))}
         </View>
+        {!!decision.headline && (
+          <Text style={[styles.headline, { color: t.text }]}>{decision.headline}</Text>
+        )}
         {!!summary && (
-          <Text style={[styles.summary, { color: t.text }]} numberOfLines={isBulletin(decision) ? 5 : 3}>
+          <Text style={[styles.summary, { color: t.text }]} numberOfLines={decision.headline ? 3 : isBulletin(decision) ? 5 : 3}>
             {summary}
           </Text>
         )}
@@ -50,5 +53,6 @@ const styles = StyleSheet.create({
   date: { fontSize: 16, fontWeight: '600' },
   number: { fontSize: 14, fontVariant: ['tabular-nums'], flexShrink: 1, textAlign: 'right' },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  headline: { fontSize: 15, lineHeight: 21, fontWeight: '700' },
   summary: { fontSize: 14, lineHeight: 20 },
 });
