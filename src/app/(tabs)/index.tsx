@@ -5,7 +5,7 @@ import { DEFAULT_FILTERS, type Filters } from '../../api/types';
 import { DecisionList } from '../../components/DecisionList';
 import { DemoBanner } from '../../components/DemoBanner';
 import { FilterBar } from '../../components/FilterBar';
-import { FEED_DAYS } from '../../config';
+import { DEMO_MODE, FEED_DAYS } from '../../config';
 import { useTheme } from '../../lib/theme';
 import { usePaged } from '../../lib/usePaged';
 
@@ -28,7 +28,7 @@ export default function FeedScreen() {
         onEndReached={list.loadMore}
         empty={`Aucun arrêt de la chambre sociale sur les ${FEED_DAYS} derniers jours avec ces filtres.`}
         header={
-          list.total > 0 ? (
+          list.total > 0 && !DEMO_MODE ? (
             <Text style={[styles.count, { color: t.muted }]}>
               Chambre sociale, {FEED_DAYS} derniers jours : {list.total} arrêt{list.total > 1 ? 's' : ''}
               {filters.theme ? ` (filtre thème appliqué sur les arrêts chargés)` : ''}

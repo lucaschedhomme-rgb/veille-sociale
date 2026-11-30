@@ -18,6 +18,8 @@ export type Decision = {
   /** Présent uniquement dans les résultats de /search. */
   highlights?: Record<string, string[]>;
   demo?: boolean;
+  /** Lien vers la décision (Légifrance) pour les données hors ligne. */
+  url?: string;
 };
 
 export type Page<T> = {

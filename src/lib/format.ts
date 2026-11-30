@@ -53,7 +53,7 @@ export function isoDaysAgo(days: number): string {
 }
 
 export function courDeCassationUrl(d: Decision): string {
-  return `https://www.courdecassation.fr/decision/${d.id}`;
+  return d.url ?? `https://www.courdecassation.fr/decision/${d.id}`;
 }
 
 /** Thèmes proposés en filtre rapide (le filtrage compare ces libellés au champ `themes`). */

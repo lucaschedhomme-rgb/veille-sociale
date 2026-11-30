@@ -32,7 +32,7 @@ export default function DecisionScreen() {
   const share = () => {
     if (!d) return;
     const title = `Cass. soc., ${formatDate(d.decision_date)}, ${pourvoi(d)}`;
-    Share.share({ message: d.demo ? `${title} (exemple fictif)` : `${title}\n${courDeCassationUrl(d)}` });
+    Share.share({ message: `${title}\n${courDeCassationUrl(d)}` });
   };
 
   return (
@@ -66,7 +66,9 @@ export default function DecisionScreen() {
                 bg={p === 'Bulletin' ? t.bulletinSoft : t.card} />
             ))}
           </View>
-          {!!d.ecli && <Text style={[styles.meta, { color: t.muted }]}>{d.ecli}</Text>}
+          {!!(d.formation || d.ecli) && (
+            <Text style={[styles.meta, { color: t.muted }]}>{[d.formation, d.ecli].filter(Boolean).join(' - ')}</Text>
+          )}
 
           {!!d.themes?.length && (
             <Section title="Thèmes" t={t}>
@@ -86,7 +88,7 @@ export default function DecisionScreen() {
             </Section>
           )}
           <Section title="Texte intégral" t={t}>
-            <Text style={[styles.text, { color: t.text }]} selectable>{d.text || 'Texte non disponible.'}</Text>
+            <Text style={[styles.text, { color: t.text }]} selectable>{d.text || 'Texte intégral consultable sur Légifrance (bouton ci-dessous).'}</Text>
           </Section>
 
           <View style={styles.actions}>
@@ -96,7 +98,9 @@ export default function DecisionScreen() {
             {!d.demo && (
               <Pressable onPress={() => Linking.openURL(courDeCassationUrl(d))}
                 style={[styles.button, { borderColor: t.accent }]}>
-                <Text style={{ color: t.accent, fontWeight: '600' }}>Ouvrir sur courdecassation.fr</Text>
+                <Text style={{ color: t.accent, fontWeight: '600' }}>
+                  {d.url ? 'Lire le texte intégral sur Légifrance' : 'Ouvrir sur courdecassation.fr'}
+                </Text>
               </Pressable>
             )}
           </View>
